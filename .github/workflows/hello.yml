@@ -1,29 +1,24 @@
-#This is workflow name
+# This is the workflow name
 name: Hello
 
 on:
   push:
     branches: [main]
-
-
-pull_requests:
-  branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-
   greet:
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps:
       - name: say hello to users
         run: echo "Hello Dosto"
 
-      - name: say hello to username 
+      - name: say hello to username
         run: echo "Hello $USER"
 
-    details:
-      runs-on: ubuntu-lastest
-      steps: 
-        - name: version of python, docker, etc
-          run: docker -- version && python --version 
-        
-    
+  details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: version of python, docker, etc
+        run: docker --version && python --version
